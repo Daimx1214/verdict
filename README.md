@@ -307,9 +307,10 @@ each compared against its pre-registered threshold in EXPERIMENT.md.
   plus five controls, five of the seven improved to fully correct and one
   decline improved to a partial answer, with no regressions and no
   invented answers among the controls (two correct answers, three correct
-  declines, all unchanged). A full clean re-measurement of this
-  configuration is scheduled before the submission deadline; until it
-  completes, the 53/60 figure above stands as the last full measurement.
+  declines, all unchanged). A full clean re-measurement of this configuration completed on
+  29 November 2026: 57/60 fully correct — 51 correct answers and 6 correct
+  declines — with 3 partial answers and no questions declined where the gold
+  page was not retrieved, and no wrong or invented answers.
 
 ## Security notes
 
