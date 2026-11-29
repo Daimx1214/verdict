@@ -7,7 +7,7 @@
 A documentation assistant that **tests its own improvements in a live Flagsmith experiment before shipping them** — and publishes every number, including the losing ones.
 
 [![Live demo](https://img.shields.io/badge/Live-verdict--two--woad.vercel.app-0B6E69?style=for-the-badge)](https://verdict-two-woad.vercel.app)
-[![Demo video](https://img.shields.io/badge/Demo%20video-1%3A31-16191D?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1rL0POAmZfzyQZt8ZL6n_qmfpGKe_UAOW/view?usp=drivesdk)
+[![Demo video](https://img.shields.io/badge/Demo%20video-1%3A34-16191D?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/135VWZpQAzLySY2jyTNEDMPXYhXm0oKE0/view?usp=drivesdk)
 
 ![Track](https://img.shields.io/badge/Track-01%20Test%20Something%20Real-blue)
 ![Experiment](https://img.shields.io/badge/Experiment-Completed-green)
@@ -22,7 +22,7 @@ A documentation assistant that **tests its own improvements in a live Flagsmith 
 | 🏆 **Event** | Toggle Wars — the Flagsmith Experimentation Hackathon (WeMakeDevs × Flagsmith), November 2026 |
 | 👤 **Team** | Daim Ali (solo) — design, build, experiment, analysis |
 | 🌐 **Live** | https://verdict-two-woad.vercel.app |
-| 🎬 **Demo video** | https://drive.google.com/file/d/1rL0POAmZfzyQZt8ZL6n_qmfpGKe_UAOW/view?usp=drivesdk |
+| 🎬 **Demo video** | https://drive.google.com/file/d/135VWZpQAzLySY2jyTNEDMPXYhXm0oKE0/view?usp=drivesdk |
 | 🧪 **The Lab** | [Candidates](https://verdict-two-woad.vercel.app/lab/candidates) · [Experiment](https://verdict-two-woad.vercel.app/lab/experiment) · [Rollout](https://verdict-two-woad.vercel.app/lab/rollout) · [Method](https://verdict-two-woad.vercel.app/method) · [Data & privacy](https://verdict-two-woad.vercel.app/data) |
 
 ---
