@@ -1,20 +1,79 @@
-# Verdict
+<div align="center">
 
-**Ship the version that earned it.**
+# ⚖️ Verdict
 
-- **Live:** https://verdict-two-woad.vercel.app
-- **Demo video:** https://drive.google.com/file/d/1agsBrxaC3NtM6tjjjgH3umAtj1B3Mv2u/view?usp=drivesdk
-- **Track:** Track 01: Test Something Real — Toggle Wars, the Flagsmith Experimentation Hackathon (WeMakeDevs × Flagsmith), November 2026
-- **Team:** Daim Ali (solo) — design, build, experiment, analysis
+### Ship the version that earned it.
 
-Verdict is a public documentation assistant that answers questions about
-Flagsmith's own public documentation. What makes it an experiment rather than a
-demo: Verdict screens its own retrieval improvements offline, tests the winner
-against the current version in a live Flagsmith multivariate
-experiment, and ships the winner through the same flag, with no redeploy. Every
-number, including the losing ones, is public in the Lab.
+A documentation assistant that **tests its own improvements in a live Flagsmith experiment before shipping them** — and publishes every number, including the losing ones.
 
-## The experiment in one paragraph
+[![Live demo](https://img.shields.io/badge/Live-verdict--two--woad.vercel.app-0B6E69?style=for-the-badge)](https://verdict-two-woad.vercel.app)
+[![Demo video](https://img.shields.io/badge/Demo%20video-2%3A06-16191D?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1agsBrxaC3NtM6tjjjgH3umAtj1B3Mv2u/view?usp=drivesdk)
+
+![Track](https://img.shields.io/badge/Track-01%20Test%20Something%20Real-blue)
+![Experiment](https://img.shields.io/badge/Experiment-Completed-green)
+![Decision](https://img.shields.io/badge/Decision-Keep%20Control-orange)
+![Answer battery](https://img.shields.io/badge/Answer%20battery-57%2F60-brightgreen)
+![Licence](https://img.shields.io/badge/Licence-MIT-lightgrey)
+
+</div>
+
+| | |
+|---|---|
+| 🏆 **Event** | Toggle Wars — the Flagsmith Experimentation Hackathon (WeMakeDevs × Flagsmith), November 2026 |
+| 👤 **Team** | Daim Ali (solo) — design, build, experiment, analysis |
+| 🌐 **Live** | https://verdict-two-woad.vercel.app |
+| 🎬 **Demo video** | https://drive.google.com/file/d/1agsBrxaC3NtM6tjjjgH3umAtj1B3Mv2u/view?usp=drivesdk |
+| 🧪 **The Lab** | [Candidates](https://verdict-two-woad.vercel.app/lab/candidates) · [Experiment](https://verdict-two-woad.vercel.app/lab/experiment) · [Rollout](https://verdict-two-woad.vercel.app/lab/rollout) · [Method](https://verdict-two-woad.vercel.app/method) · [Data & privacy](https://verdict-two-woad.vercel.app/data) |
+
+---
+
+## ⚡ The 30-second version
+
+> 1. Verdict answers questions about **Flagsmith's own documentation** (169 pages, snapshotted and cited).
+> 2. It screened **8 retrieval configurations offline**; one challenger passed every gate.
+> 3. A **Flagsmith multivariate experiment** then served control vs challenger, 50/50, on one locked metric: `answer_helpful`.
+> 4. The challenger scored higher — **43.8% vs 37.7%** — but at **83% win probability** it missed the pre-registered **95% bar**, and it failed the latency guardrail.
+> 5. **Decision, by the rule written before the start: keep the control.** Shipped through the same flag, no redeploy. The challenger did not earn it, so the challenger did not ship.
+
+That is the whole point of the project: the flag does not care which version the builder likes. It cares which version **earned it**.
+
+---
+
+## 📊 The result at a glance
+
+| | Control — `bm25_k3` | Challenger — `dense_rewrite_k5` |
+|---|---|---|
+| Retrieval | BM25 keywords, top 3 | Dense vectors, top 5 |
+| Exposed | 159 | 144 |
+| Marked helpful | 60 | 63 |
+| **Helpful rate** | **37.7%** | **43.8%** |
+
+- **Difference:** +6.0 points (95% interval −5.0 to +17.0)
+- **Win probability:** 83% per Flagsmith (85.7% by this app's own posterior) — pre-registered bar: **95%** ❌
+- **Guardrails:** G1 latency ❌ (p95 1,497 ms vs control's 935 ms — ratio 1.60 against a 1.5 limit) · G2 cost ✅ · G3 no-answer rate ✅ (8.5% vs 29.4%) · G4 error rate ✅
+- **Sample-ratio mismatch:** none (χ² = 0.74, p = 0.39)
+- **Sample:** 303 of 800 planned exposed participants, **all simulated** (real visitors in the window: 0) — disclosed everywhere, never merged
+- **🏁 Decision: KEEP CONTROL** — rolled out to 100% through the same flag on 27 November 2026, no redeploy
+
+![Flagsmith experiment results](public/evidence/experiment-results.png)
+
+![Guardrails and checks](public/evidence/guardrails-and-checks.png)
+
+![The rollout decision record](public/evidence/rollout-decision.png)
+
+### 🎯 Answer quality, measured separately
+
+The experiment judged *helpfulness*; a stricter audit judged *correctness*. On 29 November 2026 the shipped configuration was re-measured on the full 60-question gold battery (judge-graded, clean run):
+
+| Fully correct | Partial | Wrong | Invented |
+|---|---|---|---|
+| **57 / 60** (51 correct answers + 6 correct declines) | 3 | **0** | **0** |
+
+The 6 correct declines are questions the documentation genuinely cannot answer (for example, it never documents deleting a project) — Verdict declines rather than inventing. The full story of how this number was reached is in *Experiment history* below.
+
+---
+
+## 🔬 The experiment in one paragraph
 
 Eight candidate retrieval configurations were screened offline on 40 held-out
 questions (see "Reproduce the screening"). One challenger survived every
@@ -60,7 +119,7 @@ demonstrates the full decision pipeline on real infrastructure; it is not
 evidence about Flagsmith's documentation users at large. Real-visitor counts
 are reported separately everywhere they appear.
 
-## Traffic disclosure
+## 🚦 Traffic disclosure
 
 **Counts for the window reported here (27 November 2026): real participants
 0. Simulated participants: 644 created, 303 exposed (control 159, challenger
@@ -89,7 +148,7 @@ Two kinds of traffic reach this deployment, and they are never merged:
 Probes (health checks by the operator) carry `traffic_type = probe` and send
 no experiment events.
 
-## How Flagsmith is used
+## 🚩 How Flagsmith is used
 
 - **Multivariate flag `retrieval_strategy`** — the value is a complete
   retrieval configuration as JSON (strategy, topK, pooling, fusion constant,
@@ -123,7 +182,18 @@ no experiment events.
   SDK's refresh cycle; the Rollout page shows the build identifier and process
   start time so anyone can verify no redeploy happened.
 
-## Architecture and stack
+## 🏗️ Architecture and stack
+
+```mermaid
+flowchart LR
+    B[Browser] --> N["Next.js (App Router, Node runtime)"]
+    N -->|"/api/ask (SSE)"| F[Flagsmith Node SDK<br/>local evaluation]
+    F --> O[(Events outbox<br/>Postgres)]
+    N --> R["Retrieval: BM25 · dense · hybrid (RRF) · rerank"]
+    N --> A[Answer model<br/>OpenAI-compatible endpoint]
+    N -->|"/api/feedback"| O
+    O -->|conversion events| FS[(Flagsmith)]
+```
 
 ```
 Browser ──► Next.js (App Router, Node runtime)
@@ -151,7 +221,7 @@ Postgres (Neon): participants, questions, feedback, events_outbox,
 - Flagsmith Node SDK (server-side key only)
 - Vitest for the statistics and schema tests
 
-## Run it locally
+## ▶️ Run it locally
 
 Prerequisites: Node 20+, pnpm, a Postgres database, a Flagsmith project with a
 server-side key, and an API key for any OpenAI-compatible chat endpoint.
@@ -169,7 +239,7 @@ pnpm eval:offline  # run the offline screening (needs LLM keys)
 pnpm dev           # http://localhost:3000
 ```
 
-## Reproduce the screening
+## 🔁 Reproduce the screening
 
 `pnpm eval:offline` grades every candidate in `scripts/eval-offline.ts`
 against the frozen test set (40 questions, `data/gold/test.jsonl`) on the
@@ -209,7 +279,7 @@ original judge's quota ran out. The rubric text never changed, the finalist
 and both runners-up were graded entirely under the original pairing, and the
 two rerank candidates fail on latency, which no judge can influence.
 
-## Reproduce the statistics
+## 📐 Reproduce the statistics
 
 The Lab's numbers come from `lib/stats.ts`: Wilson score intervals for each
 arm's helpful rate, a Beta(1,1)-posterior probability that the challenger
@@ -222,7 +292,7 @@ participants per arm detect 0.30 → 0.40 at 80% power). Unit tests in
 Flagsmith: answer latency p95, cost per answer, no-answer rate, error rate,
 each compared against its pre-registered threshold in EXPERIMENT.md.
 
-## Experiment history
+## 📜 Experiment history
 
 - The experiment has been started **once**: 27 November 2026, 20:19 PKT, in
   the Production environment, with the values and metric above. It has never
@@ -314,7 +384,7 @@ each compared against its pre-registered threshold in EXPERIMENT.md.
   declines — with 3 partial answers and no questions declined where the gold
   page was not retrieved, and no wrong or invented answers.
 
-## Security notes
+## 🔒 Security notes
 
 - The Flagsmith **server-side** key exists only in the deployment's
   environment variables and in a local, git-ignored secrets file. It is not
@@ -329,7 +399,7 @@ each compared against its pre-registered threshold in EXPERIMENT.md.
   assistant declines to answer when the cap is reached rather than failing
   open.
 
-## Data and privacy summary
+## 🛡️ Data and privacy summary
 
 Verdict stores: the anonymous participant ID and assigned variant; the
 question text and the answer's metadata (variant, latency, whether it
@@ -340,7 +410,7 @@ no sign-up. A participant can view and delete their own record from the site
 excluded from any count with one filter. The full statement is on the live
 [/data](https://verdict-two-woad.vercel.app/data) page.
 
-## Documentation source and licence
+## 📚 Documentation source and licence
 
 The corpus is the public Flagsmith documentation, snapshotted from the
 `docs/` folder of the Flagsmith open-source repository on 27 November 2026
@@ -351,7 +421,7 @@ under that licence, and answers cite the pages they came from.
 **Verdict was built for the Flagsmith Hackathon 2026. It is not affiliated
 with or endorsed by Flagsmith.**
 
-## Licence and acknowledgements
+## 📄 Licence and acknowledgements
 
 Verdict's own code is released under the MIT licence (see
 [LICENSE](LICENSE)). The corpus keeps its own licence, above.
