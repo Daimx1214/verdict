@@ -1,5 +1,6 @@
 // Query-time embeddings + cross-encoder rerank via transformers.js (Section 5.2).
 // Same call shapes as the verified offline screening scripts.
+import { llmApiKeys } from "../answer/provider";
 type Extractor = (text: string, opts: { pooling: string; normalize: boolean }) => Promise<{ data: Float32Array }>;
 let embedder: Extractor | null = null;
 let embedderFailed = false;
@@ -8,20 +9,33 @@ let embedderFailed = false;
 // the Gemini variant (scripts/build-index-gemini.ts). Vectors are L2-normalised
 // to match the local pipeline's normalize:true behaviour.
 async function embedQueryGemini(text: string): Promise<Float32Array | null> {
-  try {
-    const base = process.env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai";
-    const res = await fetch(`${base}/embeddings`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.LLM_API_KEY || ""}` },
-      body: JSON.stringify({ model: process.env.EMBED_MODEL || "gemini-embedding-001", input: text, dimensions: 384 }),
-    });
-    if (!res.ok) return null;
-    const json = await res.json();
-    const v = json.data?.[0]?.embedding as number[] | undefined;
-    if (!v) return null;
-    let n = 0; for (const x of v) n += x * x; n = Math.sqrt(n) || 1;
-    return Float32Array.from(v.map((x) => x / n));
-  } catch { return null; }
+  // Same multi-key failover as the chat provider: a 429/5xx from one of the
+  // owner's keys retries with the next; any other failure keeps the original
+  // behaviour of returning null so callers fall back to keyword retrieval.
+  const base = process.env.LLM_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai";
+  const keys = llmApiKeys();
+  for (let a = 0; a < keys.length; a++) {
+    try {
+      const res = await fetch(`${base}/embeddings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${keys[a]}` },
+        body: JSON.stringify({ model: process.env.EMBED_MODEL || "gemini-embedding-001", input: text, dimensions: 384 }),
+      });
+      if (!res.ok) {
+        if ((res.status === 429 || res.status >= 500) && a < keys.length - 1) continue;
+        return null;
+      }
+      const json = await res.json();
+      const v = json.data?.[0]?.embedding as number[] | undefined;
+      if (!v) return null;
+      let n = 0; for (const x of v) n += x * x; n = Math.sqrt(n) || 1;
+      return Float32Array.from(v.map((x) => x / n));
+    } catch {
+      if (a < keys.length - 1) continue;
+      return null;
+    }
+  }
+  return null;
 }
 export async function embedQuery(text: string): Promise<Float32Array | null> {
   if (process.env.EMBED_BACKEND === "gemini") return embedQueryGemini(text);

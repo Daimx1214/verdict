@@ -146,6 +146,8 @@ Postgres (Neon): participants, questions, feedback, events_outbox,
   the live deployment uses Google Gemini free-tier models
   (`gemini-3.5-flash-lite` answers, `gemini-3.1-flash-lite` judged the
   screening). No billing is attached to the project.
+- The provider is called through a small failover across the owner's own
+  API keys, so a single key's rate limit does not take the assistant down.
 - Flagsmith Node SDK (server-side key only)
 - Vitest for the statistics and schema tests
 
